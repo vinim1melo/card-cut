@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+# Segredos e arquivos locais: nunca suba isso pro GitHub
+.env
+*.zip
+.DS_Store
+Thumbs.db

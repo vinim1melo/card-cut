@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Card Cut recorta o card de música do Apple Music e entrega um PNG sem fundo.">
+  <meta name="theme-color" content="#f2f2f4">
+  <title>Card Cut</title>
+  <!-- ÍCONE DO SITE: troque os arquivos em static/icons/ (favicon.svg e apple-touch-icon.png) -->
+  <link rel="icon" href="{{ url_for('static', filename='icons/favicon.svg') }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/apple-touch-icon.png') }}">
+  <!-- Inter vem do Google Fonts para aparecer também no celular dos seus amigos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav>
+    <a class="logo" href="#">card cut</a>
+    <a class="nav-link" href="#recortes">meus recortes</a>
+  </nav>
+
+  <!-- ============ TELA 1: início + recortar ============ -->
+  <main data-tela="home">
+    <header class="hero">
+      <h1>card cut</h1>
+      <div class="faixa" aria-hidden="true"><i></i></div>
+      <p class="lead">Recorte o card da sua música favorita e fique só com a letra.</p>
+      <p class="sub">Sem fundo, com cantos arredondados e pronto para postar onde você quiser.</p>
+    </header>
+
+    <section>
+      <h2 class="titulo-editor">Envie o print do Apple Music</h2>
+      <div class="painel">
+        <label class="zona" id="zona" tabindex="0">
+          <input type="file" id="arquivo" accept="image/png,image/jpeg,image/webp" hidden>
+          <span class="zona-titulo">Solte o print aqui</span>
+          <span class="zona-sub">ou toque para escolher (PNG, JPG ou WEBP)</span>
+        </label>
+        <div class="resultado" id="resultado" hidden>
+          <div class="comparacao">
+            <figure><img id="antes" alt="Imagem original"><figcaption>Antes</figcaption></figure>
+            <figure class="depois"><img id="saida" alt="Card recortado"><figcaption>Depois</figcaption></figure>
+          </div>
+          <a class="botao" id="baixar" download="card.png">Baixar PNG</a>
+        </div>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ TELA 2: meus recortes ============ -->
+  <main data-tela="recortes" hidden>
+    <a class="voltar" href="#">‹ início</a>
+    <h2 class="titulo-editor">meus recortes</h2>
+    <p class="sub centro">Ficam salvos só neste aparelho, no seu navegador.</p>
+    <div class="mural" id="mural"></div>
+    <p class="vazio" id="vazio" hidden>Nenhum recorte por aqui ainda. Faça o primeiro!</p>
+  </main>
+
+  <dialog id="visualizador">
+    <img id="visual" alt="Recorte ampliado">
+    <button type="button" class="botao-sec" id="fechar">Fechar</button>
+  </dialog>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

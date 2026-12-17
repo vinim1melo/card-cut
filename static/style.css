@@ -1,0 +1,67 @@
+/* ===================== ALTERE AQUI: cores, fonte e formas ===================== */
+:root {
+  --fundo: #f2f2f4;  --papel: #ffffff;  --tinta: #1c1b1f;  --tinta-suave: #76727c;  --linha: #dcdce1;
+  --raio: 28px;
+  --fonte: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* cor da marca (preto do Apple Music); --sobre-marca = cor do texto em cima dela */
+  --marca: #1d1d1f;  --sobre-marca: #ffffff;
+}
+/* ============================================================================== */
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100dvh; background: var(--fundo); color: var(--tinta);
+  font: 400 16px/1.6 var(--fonte); padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+a { color: inherit; text-decoration: none; }
+nav { display: flex; justify-content: space-between; align-items: center; max-width: 1000px; margin: 0 auto; padding: 18px 22px; }
+.logo { font-weight: 800; letter-spacing: -.03em; }
+.nav-link { padding: 8px 16px; border-radius: 999px; background: var(--papel); font-weight: 600; font-size: .9rem; }
+main { max-width: 1000px; margin: 0 auto; padding: 10px 22px 60px; }
+
+/* ---- início ---- */
+.hero { text-align: center; padding: 28px 0 40px; }
+h1 { margin: 0; font-weight: 800; font-size: clamp(3.8rem, 18vw, 8.5rem); line-height: .9; letter-spacing: -.055em; }
+.faixa { display: flex; justify-content: center; gap: 8px; margin: 22px 0 26px; }
+.faixa i { width: 54px; height: 10px; border-radius: 99px; background: var(--marca); }
+.lead { margin: 0 auto 8px; max-width: 22ch; font-weight: 600; font-size: clamp(1.4rem, 5vw, 2rem); line-height: 1.2; letter-spacing: -.02em; }
+.sub { margin: 0 auto; max-width: 42ch; color: var(--tinta-suave); }
+.centro { text-align: center; }
+.escolha h2, .titulo-editor { text-align: center; font-weight: 800; letter-spacing: -.03em; font-size: clamp(1.4rem, 5vw, 1.9rem); margin: 0 0 20px; }
+
+/* ---- recortar ---- */
+main[data-tela="recortes"] { max-width: 1000px; }
+.voltar { display: inline-block; margin: 6px 0 14px; color: var(--tinta-suave); font-weight: 600; }
+.titulo-editor { color: var(--marca); }
+main[data-tela="recortes"] .titulo-editor { color: var(--tinta); }
+.painel { max-width: 600px; margin: 0 auto; background: var(--papel); border-radius: var(--raio); padding: 20px; box-shadow: 0 18px 40px -26px rgba(0,0,0,.35); }
+.zona { display: grid; gap: 4px; place-content: center; text-align: center; min-height: 190px; cursor: pointer;
+  border: 2px dashed var(--marca); border-radius: 20px; transition: background .2s; }
+.zona:hover, .zona.sobre { background: color-mix(in srgb, var(--marca) 8%, white); }
+.zona-titulo { font-weight: 800; font-size: 1.2rem; letter-spacing: -.02em; }
+.zona-sub { color: var(--tinta-suave); font-size: .9rem; }
+.resultado { margin-top: 20px; display: grid; gap: 16px; justify-items: center; }
+.comparacao { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.comparacao figure { margin: 0; display: grid; gap: 8px; justify-items: center; }
+.comparacao img { width: 100%; height: 300px; object-fit: contain; padding: 10px; border-radius: 20px; background: #ececf0; }
+.comparacao .depois img { background: #26232b; }   /* ALTERE AQUI: fundo da prévia "depois" (o PNG baixado é transparente) */
+figcaption { color: var(--tinta-suave); font-size: .85rem; }
+.botao, .botao-sec { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 26px; border: 0; border-radius: 999px;
+  font: 600 1rem var(--fonte); cursor: pointer; background: var(--marca); color: var(--sobre-marca); transition: filter .2s; }
+.botao:hover { filter: brightness(1.12); }
+.botao-sec { background: #ececf0; color: var(--tinta); min-height: 40px; padding: 0 18px; font-size: .88rem; }
+.msg { margin: 14px 0 0; min-height: 1.4em; text-align: center; color: var(--tinta-suave); font-size: .92rem; }
+.msg.erro { color: #b3261e; font-weight: 600; }
+:is(a, button, .zona):focus-visible { outline: 3px solid var(--marca); outline-offset: 3px; }
+
+/* ---- meus recortes: mural estilo Pinterest ---- */
+.mural { columns: 2 220px; column-gap: 14px; margin-top: 22px; }
+.item { break-inside: avoid; margin: 0 0 14px; padding: 10px; background: var(--papel); border-radius: 22px; }
+.item img { width: 100%; display: block; border-radius: 14px; background: #26232b; padding: 8px; }
+.item .meta { margin: 8px 4px; font-size: .82rem; color: var(--tinta-suave); }
+.item .meta b { color: var(--tinta); }
+.acoes { display: flex; gap: 6px; flex-wrap: wrap; }
+.vazio { text-align: center; color: var(--tinta-suave); margin-top: 40px; }
+dialog { border: 0; border-radius: var(--raio); padding: 16px; max-width: min(92vw, 520px); background: var(--papel); text-align: center; }
+dialog::backdrop { background: rgba(20,18,24,.6); }
+dialog img { max-width: 100%; max-height: 70dvh; background: #26232b; border-radius: 16px; padding: 10px; margin-bottom: 12px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

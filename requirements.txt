@@ -1,0 +1,5 @@
+flask>=3.0
+pillow>=10.3
+numpy>=1.26
+flask-limiter>=3.5
+gunicorn>=22.0
